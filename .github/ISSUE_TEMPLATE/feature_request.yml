@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest a new check or a better way to use truecommit.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What mismatch between message and change should be caught, or what is hard to do today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea

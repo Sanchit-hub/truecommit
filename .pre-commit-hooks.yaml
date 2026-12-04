@@ -1,0 +1,9 @@
+- id: truecommit
+  name: truecommit (commit does what its message says)
+  description: Checks staged changes against the commit message.
+  entry: truecommit --message-file
+  language: node
+  stages: [commit-msg]
+  always_run: true
+  pass_filenames: true
+  minimum_pre_commit_version: '3.2.0'

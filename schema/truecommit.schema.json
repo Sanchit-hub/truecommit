@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/Sanchit-hub/truecommit/main/schema/truecommit.schema.json",
+  "title": "truecommit configuration",
+  "description": "Configuration for truecommit (.truecommit.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "failOn": {
+      "description": "Exit with code 1 when a finding is at or above this severity.",
+      "enum": ["high", "medium", "low", "none"],
+      "default": "high"
+    },
+    "exclude": {
+      "description": "Gitignore-style globs for files to ignore entirely (for example generated files).",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "rules": {
+      "description": "Turn rules off or change their severity.",
+      "type": "object",
+      "propertyNames": { "pattern": "^TC0(0[1-9]|1[0-9])$" },
+      "additionalProperties": { "enum": ["off", "low", "medium", "high"] }
+    },
+    "paths": {
+      "description": "Extra globs that mark files as documentation, tests or CI, on top of the built-in patterns.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "docs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "tests": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "ci": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  }
+}

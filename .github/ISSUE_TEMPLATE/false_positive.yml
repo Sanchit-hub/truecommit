@@ -1,0 +1,33 @@
+name: Wrong verdict
+description: truecommit flagged an honest commit, or missed a dishonest one.
+labels: [verdict]
+body:
+  - type: input
+    id: message
+    attributes:
+      label: Commit message (first line)
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: truecommit output
+      description: Run with --verbose and paste the output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: diff
+    attributes:
+      label: The relevant part of the diff
+      description: The smallest part that shows the problem. Remove anything private.
+      render: diff
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Which way was it wrong?
+      options:
+        - Flagged an honest commit
+        - Missed a mismatch
+    validations:
+      required: true

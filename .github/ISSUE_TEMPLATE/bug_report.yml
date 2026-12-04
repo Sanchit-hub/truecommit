@@ -1,0 +1,21 @@
+name: Bug report
+description: truecommit crashed or behaved unexpectedly.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `truecommit --version`, `node --version` and `git --version`, and your OS.
+    validations:
+      required: true

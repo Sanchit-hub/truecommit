@@ -1,0 +1,54 @@
+name: 'truecommit'
+description: 'Check that every commit does what its message says: catch "docs: typo" commits that change code, and install scripts or binaries slipped in unannounced'
+author: 'Sanchit Thareja'
+branding:
+  icon: 'check-square'
+  color: 'green'
+inputs:
+  fail-on:
+    description: 'Fail the check on findings at or above this severity: high, medium, low, or none. Defaults to the config file value, then high.'
+    required: false
+    default: ''
+  pr-title:
+    description: 'On pull requests, also check the pull request title against the whole change (what a squash merge would record).'
+    required: false
+    default: 'true'
+  exclude:
+    description: 'Optional globs to ignore, one per line (for example generated files).'
+    required: false
+    default: ''
+  disable:
+    description: 'Optional comma-separated rule IDs to turn off, for example TC013,TC017.'
+    required: false
+    default: ''
+  config:
+    description: 'Optional path to a config file, or "none" to ignore config files. By default pull requests use .truecommit.json from the base branch, so a pull request cannot switch off its own check.'
+    required: false
+    default: ''
+runs:
+  using: 'composite'
+  steps:
+    - name: Run truecommit
+      shell: bash
+      env:
+        TRUECOMMIT_FAIL_ON: ${{ inputs.fail-on }}
+        TRUECOMMIT_PR_TITLE: ${{ inputs.pr-title }}
+        TRUECOMMIT_EXCLUDE: ${{ inputs.exclude }}
+        TRUECOMMIT_DISABLE: ${{ inputs.disable }}
+        TRUECOMMIT_CONFIG: ${{ inputs.config }}
+        FORCE_COLOR: '1'
+      run: |
+        # Inputs arrive as environment variables and are passed as separate arguments: never evaluated.
+        args=(--github)
+        if [ -n "$TRUECOMMIT_FAIL_ON" ]; then args+=(--fail-on "$TRUECOMMIT_FAIL_ON"); fi
+        if [ "$TRUECOMMIT_PR_TITLE" = "true" ]; then args+=(--pr-title); fi
+        if [ -n "$TRUECOMMIT_DISABLE" ]; then args+=(--disable "$TRUECOMMIT_DISABLE"); fi
+        if [ "$TRUECOMMIT_CONFIG" = "none" ]; then args+=(--no-config);
+        elif [ -n "$TRUECOMMIT_CONFIG" ]; then args+=(--config "$TRUECOMMIT_CONFIG"); fi
+        while IFS= read -r pattern; do
+          pattern="${pattern#"${pattern%%[![:space:]]*}"}"
+          pattern="${pattern%"${pattern##*[![:space:]]}"}"
+          if [ -n "$pattern" ]; then args+=(--exclude "$pattern"); fi
+        done <<< "$TRUECOMMIT_EXCLUDE"
+        # truecommit pauses workflow-command processing around commit text itself (::stop-commands::).
+        node "$GITHUB_ACTION_PATH/bin/truecommit.js" "${args[@]}"

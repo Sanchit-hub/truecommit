@@ -1,0 +1,6 @@
+{
+  "$schema": "./schema/truecommit.schema.json",
+  "paths": {
+    "tests": ["test/**"]
+  }
+}

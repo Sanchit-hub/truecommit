@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: ['18', '20', '22', '24']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+
+  self-check:
+    name: Check this repository's own commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: ./
+
+  package:
+    name: Check the npm package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Pack, install in a clean project, and run
+        run: |
+          npm pack
+          mkdir -p /tmp/consumer && cd /tmp/consumer
+          git init -q -b main
+          git config user.name ci && git config user.email ci@example.com
+          npm init -y > /dev/null
+          npm install "$GITHUB_WORKSPACE"/truecommit-*.tgz
+          printf 'export const ok = true;\n' > a.js && git add -A && git commit -qm "feat: start"
+          printf 'export const ok = false;\n' > a.js && git add -A && git commit -qm "docs: clarify"
+          if npx truecommit; then echo "expected a mismatch" && exit 1; fi
+          npx truecommit --version
+          node --input-type=module -e "import { parseMessage } from 'truecommit'; if (parseMessage('docs: x').claims[0].kind !== 'docs') process.exit(1);"
