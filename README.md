@@ -114,7 +114,7 @@ pre-commit users add this to `.pre-commit-config.yaml` and run `pre-commit insta
 ```yaml
 repos:
   - repo: https://github.com/Sanchit-hub/truecommit
-    rev: v1.0.0
+    rev: v1.0.1
     hooks:
       - id: truecommit
 ```

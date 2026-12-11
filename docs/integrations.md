@@ -41,7 +41,7 @@ What the action does:
 - Reads `.truecommit.json` from the **base** commit of a pull request, so the pull request cannot relax its own check. A change to the config is reported by TC013.
 - Commit messages and file names are treated as untrusted: workflow commands are disabled while truecommit prints, and everything in the summary is escaped.
 
-To pin an exact version, use a tag (`@v1.0.0`) or a commit SHA.
+To pin an exact version, use a tag (`@v1.0.1`) or a commit SHA.
 
 ## Commit-msg hook
 
@@ -66,7 +66,7 @@ When a check fails, your message is kept in `.git/COMMIT_EDITMSG`. Fix the messa
 ```yaml
 repos:
   - repo: https://github.com/Sanchit-hub/truecommit
-    rev: v1.0.0
+    rev: v1.0.1
     hooks:
       - id: truecommit
 ```
