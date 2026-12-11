@@ -1,5 +1,5 @@
 name: 'truecommit'
-description: 'Check that every commit does what its message says: catch "docs: typo" commits that change code, and install scripts or binaries slipped in unannounced'
+description: 'Check that each commit does what its message says. Catches docs-only or typo commits that change code.'
 author: 'Sanchit Thareja'
 branding:
   icon: 'check-square'
