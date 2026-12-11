@@ -1,6 +1,6 @@
 {
   "name": "truecommit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check that every commit does what its message says. Catches \"docs: fix typo\" commits that change code, \"style\" commits that change behaviour, and install scripts or binaries slipped in unannounced.",
   "type": "module",
   "bin": {

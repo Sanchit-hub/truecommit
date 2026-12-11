@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-12
+
+### Fixed
+
+- The GitHub Action's description is now short enough for a GitHub Marketplace listing (125 characters at most).
+
 ## [1.0.0] - 2026-12-05
 
 First release.
@@ -19,5 +25,6 @@ First release.
 - GitHub Action with pull request title checking; configuration is read from the base branch.
 - pre-commit hook definition, `.truecommit.json` configuration with a JSON schema, and TypeScript types for the library API.
 
-[Unreleased]: https://github.com/Sanchit-hub/truecommit/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Sanchit-hub/truecommit/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/Sanchit-hub/truecommit/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Sanchit-hub/truecommit/releases/tag/v1.0.0
